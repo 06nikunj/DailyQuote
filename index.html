@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspirational Quote Generator</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font setup using Tailwind defaults (Inter is often the default) */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom button styling for a gradient effect */
+        .gradient-button {
+            background-image: linear-gradient(to right, #4F46E5 0%, #6366F1 51%, #4F46E5 100%);
+            text-align: center;
+            transition: 0.5s;
+            background-size: 200% auto;
+            color: white;
+            box-shadow: 0 4px 15px -5px #6366f1;
+        }
+        .gradient-button:hover {
+            background-position: right center; /* change the direction of the change */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Quote Card Container -->
+    <div class="bg-white p-8 md:p-12 rounded-2xl shadow-2xl max-w-lg w-full transform transition duration-500 hover:scale-[1.01] ease-in-out">
+        
+        <h1 class="text-3xl font-extrabold text-gray-900 mb-6 text-center tracking-tight">
+            Daily Inspiration 💡
+        </h1>
+
+        <!-- Quote Display Area -->
+        <div id="quote-container" class="min-h-[150px] flex flex-col justify-center mb-8 border-l-4 border-indigo-500 pl-4">
+            <p id="quote-text" class="text-xl italic text-gray-700 leading-relaxed">
+                Click the button below to get your first inspirational quote!
+            </p>
+            <p id="quote-author" class="text-right mt-4 font-semibold text-indigo-600">— Ready</p>
+        </div>
+
+        <!-- Button to Generate New Quote -->
+        <div class="flex justify-center">
+            <button id="generate-button" class="gradient-button px-8 py-3 rounded-xl text-lg font-bold shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                Generate New Quote
+            </button>
+        </div>
+        
+    </div>
+
+    <script>
+        // Array of quotes to be displayed
+        const quotes = [
+            { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+            { text: "Strive not to be a success, but rather to be of value.", author: "Albert Einstein" },
+            { text: "The mind is everything. What you think you become.", author: "Buddha" },
+            { text: "You miss 100% of the shots you don't take.", author: "Wayne Gretzky" },
+            { text: "The journey of a thousand miles begins with a single step.", author: "Lao Tzu" },
+            { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+            { text: "It is never too late to be what you might have been.", author: "George Eliot" },
+            { text: "Success is not final; failure is not fatal: It is the courage to continue that counts.", author: "Winston S. Churchill" }
+        ];
+
+        // Get elements from the DOM
+        const quoteTextElement = document.getElementById('quote-text');
+        const quoteAuthorElement = document.getElementById('quote-author');
+        const generateButton = document.getElementById('generate-button');
+        let lastIndex = -1; // To prevent showing the same quote twice in a row
+
+        /**
+         * Selects a random quote from the array, ensuring it's not the same as the last one.
+         */
+        function getRandomQuote() {
+            let randomIndex;
+            
+            // Loop until a new index is found, or if there's only one quote
+            do {
+                randomIndex = Math.floor(Math.random() * quotes.length);
+            } while (randomIndex === lastIndex && quotes.length > 1);
+            
+            lastIndex = randomIndex;
+            return quotes[randomIndex];
+        }
+
+        /**
+         * Updates the DOM with a new randomly selected quote.
+         */
+        function displayNewQuote() {
+            const quote = getRandomQuote();
+            
+            // Apply a simple fade-out/fade-in effect for visual transition
+            quoteTextElement.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+            quoteAuthorElement.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+
+            setTimeout(() => {
+                quoteTextElement.textContent = quote.text;
+                quoteAuthorElement.textContent = '— ' + quote.author;
+                
+                // Remove classes to fade back in
+                quoteTextElement.classList.remove('opacity-0');
+                quoteAuthorElement.classList.remove('opacity-0');
+            }, 300); // Time needs to match the CSS transition duration
+        }
+
+        // Event listener for the button click
+        generateButton.addEventListener('click', displayNewQuote);
+        
+        // Display the first quote when the page loads
+        window.onload = function() {
+            displayNewQuote();
+        };
+
+    </script>
+</body>
+</html>
